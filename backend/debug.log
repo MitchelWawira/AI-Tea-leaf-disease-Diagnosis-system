@@ -1,0 +1,35 @@
+
+
+=== NEW REQUEST ===
+Time: 2026-06-25 16:37:38
+Session user_id: 1
+Request method: POST
+FILES: Array
+(
+    [image] => Array
+        (
+            [name] => healthy1.jpg
+            [full_path] => healthy1.jpg
+            [type] => image/jpeg
+            [tmp_name] => C:\xampp\tmp\phpBCFC.tmp
+            [error] => 0
+            [size] => 8795
+        )
+
+)
+
+Target file: ../uploads/healthy1.jpg
+File type: jpg
+Attempting to move file...
+File moved successfully to: ../uploads/healthy1.jpg
+Database connected
+Inserted tealeafimage ID: 5
+Python command: C:^\Users^\wathe^\anaconda3^\python.exe ../predict.py C:^\xampp^\htdocs^\AI_Crop_Diagnosis^\uploads^\healthy1.jpg 2^>^&1
+Python output: red leaf spot|0.9342352151870728
+
+Parsed result: Array
+(
+    [0] => red leaf spot
+    [1] => 0.9342352151870728
+)
+

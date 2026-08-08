@@ -1,0 +1,4 @@
+[25-Jun-2026 16:37:53 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function float() in C:\xampp\htdocs\AI_Crop_Diagnosis\backend\upload.php:87
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\AI_Crop_Diagnosis\backend\upload.php on line 87

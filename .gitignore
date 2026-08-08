@@ -1,0 +1,6 @@
+dataset/
+uploads/
+*.jpg
+*.png
+*.jpeg
+*.npy

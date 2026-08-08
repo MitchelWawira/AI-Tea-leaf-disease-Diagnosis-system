@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="../styles/styles.css">
+</head>
+
+<body>
+
+<a href="index.html" class="home-link">Home</a>
+
+<div class="auth-container">
+
+    <div class="auth-box">
+
+        <h3>Let's Get You Started!</h3>
+
+        <form id="registerForm" action="../backend/register.php" method="POST">
+
+            <input type="text" name="fullname" placeholder="Full Name" required>
+
+            <input type="text" name="phone" placeholder="Phone Number" required>
+
+            <input type="email" name="email" placeholder="Email (must include @)" required>
+
+            <div class="password-wrapper">
+                <input type="password" id="password" name="password" placeholder="Password" required>
+                <span id="togglePassword" class="toggle-password">Show</span>
+            </div>
+
+            <p class="password-hint">Password: 8+ chars, 1 uppercase, 1 lowercase, 1 number, 1 special</p>
+
+            <div class="password-wrapper">
+                <input type="password" id="confirm" name="confirm" placeholder="Confirm Password" required>
+                <span id="toggleConfirm" class="toggle-password">Show</span>
+            </div>
+
+            <button type="submit" class="btn">Register</button>
+
+        </form>
+
+        <p id="error" class="auth-error-message"></p>
+
+        <p class="auth-link">Already have an account? <a href="login.html">Login</a></p>
+
+    </div>
+
+</div>
+
+<script>
+// Form validation
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+
+    let password = document.getElementById("password").value;
+    let confirm = document.getElementById("confirm").value;
+
+    let errors = [];
+
+    if (password.length < 8) errors.push("Password must be at least 8 characters");
+    if (!/[A-Z]/.test(password)) errors.push("Password must contain 1 uppercase letter");
+    if (!/[a-z]/.test(password)) errors.push("Password must contain 1 lowercase letter");
+    if (!/[0-9]/.test(password)) errors.push("Password must contain 1 number");
+    if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) errors.push("Password must contain 1 special character");
+    if (password !== confirm) errors.push("Passwords do not match");
+
+    if (errors.length > 0) {
+        e.preventDefault();
+        document.getElementById("error").innerHTML = "" + errors.join("<br>");
+    }
+
+});
+
+// Password toggle for Password field
+document.getElementById("togglePassword").addEventListener("click", function() {
+    let field = document.getElementById("password");
+    if (field.type === "password") {
+        field.type = "text";
+        this.textContent = "Hide";
+    } else {
+        field.type = "password";
+        this.textContent = "Show";
+    }
+});
+
+// Password toggle for Confirm field
+document.getElementById("toggleConfirm").addEventListener("click", function() {
+    let field = document.getElementById("confirm");
+    if (field.type === "password") {
+        field.type = "text";
+        this.textContent = "Hide";
+    } else {
+        field.type = "password";
+        this.textContent = "Show";
+    }
+});
+</script>
+
+</body>
+</html>

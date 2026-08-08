@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="../styles/styles.css">
+    <style>
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            width: 30px;
+            height: 30px;
+            border: 4px solid #0b5d3b;
+            border-top: 4px solid #4ade80;
+            border-radius: 50%;
+            margin: 10px auto;
+            animation: spin 0.9s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .login-loading {
+            text-align: center;
+            color: #4ade80;
+            font-size: 16px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<a href="index.html" class="home-link">Home</a>
+
+<div class="auth-container">
+
+    <div class="auth-box">
+
+        <h3>Welcome Back</h3>
+
+        <!-- Error message -->
+        <p id="errorMessage" class="auth-error" style="display: none;"></p>
+
+        <!-- Login Form -->
+        <form id="loginForm" action="../backend/login.php" method="POST">
+
+            <input type="email" name="email" placeholder="Email" required>
+
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit" class="btn" id="loginBtn">Login</button>
+
+        </form>
+
+        <!-- Loading Spinner (hidden by default) -->
+        <div id="loadingContainer" style="display: none;">
+            <div class="spinner" id="spinner"></div>
+            <p class="login-loading" id="loadingText">Logging you in...</p>
+        </div>
+
+        <p class="auth-link">Don't have an account? <a href="register.html">Register</a></p>
+
+    </div>
+
+</div>
+
+<script>
+// Check for error in URL
+const urlParams = new URLSearchParams(window.location.search);
+const error = urlParams.get('error');
+
+if (error) {
+    document.getElementById('errorMessage').textContent = '' + error;
+    document.getElementById('errorMessage').style.display = 'block';
+}
+
+// Show loading spinner when form is submitted
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    // Prevent default submission
+    e.preventDefault();
+
+    // Hide the form
+    document.getElementById('loginForm').style.display = 'none';
+
+    // Hide any previous error
+    document.getElementById('errorMessage').style.display = 'none';
+
+    // Show loading spinner
+    document.getElementById('loadingContainer').style.display = 'block';
+
+    // Submit the form after a short delay (so user sees the spinner)
+    setTimeout(function() {
+        document.getElementById('loginForm').submit();
+    }, 500);
+});
+</script>
+
+</body>
+</html>
